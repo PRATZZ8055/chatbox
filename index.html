@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ship Tracker AI Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="chat-wrapper">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+      <div class="header-left">
+        🚢 <span>Ship Tracker AI</span>
+      </div>
+      <div class="header-right">
+        <span class="status-dot live"></span>
+        <span class="status-text">LIVE</span>
+      </div>
+    </div>
+
+    <!-- CHAT AREA -->
+    <div class="chat-messages" id="chatMessages">
+      
+      <div class="msg bot">
+        👋 Hello! I'm your Ship Tracking Assistant.<br>
+        Use the buttons below or type a question.
+      </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-section">
+      <p class="quick-title">Quick Actions</p>
+
+      <div class="quick-buttons" id="quickButtons">
+        <button onclick="handleQuick('location')">📍 Location</button>
+        <button onclick="handleQuick('weather')">🌦️ Weather</button>
+        <button onclick="handleQuick('wind')">💨 Wind</button>
+        <button onclick="handleQuick('risk')">⚠️ Risk</button>
+        <button onclick="handleQuick('status')">🛰️ Status</button>
+        <button onclick="handleQuick('temp')">🌡️ Temperature</button>
+        <button onclick="handleQuick('delay')">⏱️ Delay</button>
+        <button onclick="handleQuick('report')">📋 Full Report</button>
+        <button onclick="handleQuick('summary')">📊 Summary</button>
+      </div>
+    </div>
+
+    <!-- LAST UPDATED -->
+    <div class="last-updated" id="lastUpdated">
+      🕒 Last updated: Just now
+    </div>
+
+    <!-- INPUT AREA -->
+    <div class="chat-input-area">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Ask about your ship..."
+        onkeydown="if(event.key==='Enter') sendMessage()"
+      />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+  </div>
+
+  <script src="chat.js"></script>
+</body>
+</html>
